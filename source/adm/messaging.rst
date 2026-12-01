@@ -296,7 +296,7 @@ permissions and platform policies.
    * - ``4050``
      - AppID
      - ReadWrite
-     - Unsigned Integer
+     - Unsigned Integer (2 bytes)
      - System-unique identifier for the logical application within the applicable management domain.
    * - ``4051``
      - Software Instance
