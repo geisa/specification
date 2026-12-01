@@ -1,6 +1,6 @@
 
 ..
-  Copyright 2025-2026, Contributors to the Grid Edge Interoperability & 
+  Copyright 2025-2026, Contributors to the Grid Edge Interoperability &
   Security Alliance (GEISA) a Series of LF Projects, LLC
   This file is licensed under the Community Specification License 1.0 available at:
   https://github.com/geisa/specification/blob/main/LICENSE.md or
@@ -463,23 +463,45 @@ GEISA object definitions.
   links to the corresponding LwM2M Software Management ``/9`` instance for the
   installed application.
 
-  To ensure interoperability across platform implmentations, AppIDs MUST be
+  To ensure interoperability across platform implementations, AppIDs MUST be
   managed by the EMS, except for locally managed development AppIDs.
-  EMS must ensure that AppIDs are unique within a given
-  deployed system (two different applications SHALL NOT be assigned the same
-  AppID at the same time) and specific (the same application SHALL NOT have two
-  different IDs assigned at the same time).  AppIDs values have no meaning and
-  should not be ascribed any.  In this version of the specification, AppIDs are
-  limited to a range of 0 to 255.  Over the life of a running system, this may
-  mean that AppIDs need to be reused.  EMS MAY reuse AppIDs as required, but
-  EMS SHALL NOT assign the same AppID to more than one application
-  simultaneously.  EMS SHOULD maximize the time between AppID reuse to minimize
-  any confusion for operators reading logs or other system messages.  EMS shall
-  clearly log when an AppID is assigned.
+  The EMS must ensure that AppIDs are unique within a given deployed system:
+  two different applications SHALL NOT be assigned the same AppID at the same
+  time, and the same application SHALL NOT have two different AppIDs assigned
+  at the same time. AppID values have no meaning and should not be ascribed any.
+  As of this version of the specification, AppIDs are unsigned 16-bit integers
+  with a range of 0 to 65535.  Over the lifetime of a running system, this
+  may mean that AppIDs need to be reused.  An EMS MAY reuse AppIDs as
+  required, but EMS SHALL NOT assign the same AppID to more than one
+  application simultaneously.  The EMS SHOULD maximize the time between AppID
+  reuse to minimize any confusion for operators reading logs or other system
+  messages.  The EMS shall clearly log when an AppID is assigned.
 
-  AppIDs 252 through 255 are reserved for Platform implementations for applications
-  installed and managed locally on development or test devices.  These AppIDs SHALL 
-  NOT be assigned by the EMS.
+  AppID allocations are:
+
+  .. list-table:: AppID allocation ranges
+     :header-rows: 1
+     :widths: 18 22 60
+
+     * - AppID range
+       - Hexadecimal range
+       - Allocation
+     * - 0–65023
+       - 0x0000–0xFDFF
+       - EMS-assigned applications
+     * - 65024–65279
+       - 0xFE00–0xFEFF
+       - Reserved for future GEISA use
+     * - 65280–65534
+       - 0xFF00–0xFFFE
+       - Platform-assigned applications installed and managed locally on
+         development or test devices
+     * - 65535
+       - 0xFFFF
+       - Unassigned
+
+  The EMS SHALL NOT assign AppIDs outside its allocated range. AppID 65535
+  SHALL NOT be assigned.
 
   Applications deployed for field operation, including through field tools,
   MUST already be registered with the EMS and use their EMS-assigned AppID.
