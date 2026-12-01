@@ -36,10 +36,14 @@ JSON Schemas
 Application Manifest Schema
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .. literalinclude:: ../schemas/geisa-application-manifest-schema.json
+   :linenos:
+   :language: json
 
 Firmware Manifest Schema
 ~~~~~~~~~~~~~~~~~~~~~~~~
 .. literalinclude:: ../schemas/geisa-firmware-manifest-schema.json
+   :linenos:
+   :language: json
 
 Protobuf Schemas
 ================
@@ -47,38 +51,56 @@ Protobuf Schemas
 Actuator
 ~~~~~~~~
 .. literalinclude:: ../schemas/actuator.proto
+   :linenos:
+   :language: protobuf
 
 Application Messaging
 ~~~~~~~~~~~~~~~~~~~~~
 .. literalinclude:: ../schemas/app-message.proto
+   :linenos:
+   :language: protobuf
 
 Connectivity Status
 ~~~~~~~~~~~~~~~~~~~
 .. literalinclude:: ../schemas/conn-status.proto
+   :linenos:
+   :language: protobuf
 
 Discovery
 ~~~~~~~~~
 .. literalinclude:: ../schemas/discovery.proto
+   :linenos:
+   :language: protobuf
 
 GEISA Status
 ~~~~~~~~~~~~
 .. literalinclude:: ../schemas/geisa-status.proto
+   :linenos:
+   :language: protobuf
 
 Application Manifest
 ~~~~~~~~~~~~~~~~~~~~
 .. literalinclude:: ../schemas/manifest.proto
+   :linenos:
+   :language: protobuf
 
 Metered Quantities
 ~~~~~~~~~~~~~~~~~~
 .. literalinclude:: ../schemas/metered_quantities.proto
+   :linenos:
+   :language: protobuf
 
 Sensors
 ~~~~~~~
 .. literalinclude:: ../schemas/sensor.proto
+   :linenos:
+   :language: protobuf
 
 Waveform
 ~~~~~~~~
 .. literalinclude:: ../schemas/waveform.proto
+   :linenos:
+   :language: protobuf
 
 
 GEISA LwM2M Schemas
@@ -87,34 +109,50 @@ GEISA LwM2M Schemas
 Application Messages
 ~~~~~~~~~~~~~~~~~~~~
 .. literalinclude:: adm/external/lwm2m-registry/3600.xml
+   :linenos:
+   :language: xml
 
 Host Monitoring
 ~~~~~~~~~~~~~~~
 .. literalinclude:: adm/external/lwm2m-registry/3601.xml
+   :linenos:
+   :language: xml
 
 Application Accounting
 ~~~~~~~~~~~~~~~~~~~~~~
 .. literalinclude:: adm/external/lwm2m-registry/3602.xml
+   :linenos:
+   :language: xml
 
 Application Monitoring
 ~~~~~~~~~~~~~~~~~~~~~~
 .. literalinclude:: adm/external/lwm2m-registry/3604.xml
+   :linenos:
+   :language: xml
 
 Platform Monitoring
 ~~~~~~~~~~~~~~~~~~~
 .. literalinclude:: adm/external/lwm2m-registry/3605.xml
+   :linenos:
+   :language: xml
 
 Platform Effective Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .. literalinclude:: adm/external/lwm2m-registry/3606.xml
+   :linenos:
+   :language: xml
 
 Platform Requested Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .. literalinclude:: adm/external/lwm2m-registry/3607.xml
+   :linenos:
+   :language: xml
 
 Platform Component Monitoring
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 .. literalinclude:: adm/external/lwm2m-registry/3608.xml
+   :linenos:
+   :language: xml
 
 |geisa-pyramid|
 |geisa-landscape-end|
