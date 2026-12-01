@@ -6,7 +6,7 @@
   https://github.com/geisa/specification/blob/main/LICENSE.md or
   https://github.com/CommunitySpecification/Community_Specification/blob/main/1._Community_Specification_License-v1.md
 
-.. Actual master TOC, pulled in by index.rst and index-latex.rst 
+.. Actual master TOC, pulled in by index.rst and index-latex.rst
 
 GEISA Specification |release|
 =================================
@@ -22,7 +22,7 @@ GEISA Specification |release|
 
    introduction
    glossary
-    
+
    design-principles
    operations
    system-architecture
@@ -39,4 +39,7 @@ GEISA Specification |release|
    security
 
    revision-history
+
+   schema-appendix
+
 
