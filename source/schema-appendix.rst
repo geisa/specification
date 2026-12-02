@@ -35,6 +35,10 @@ JSON Schemas
 
 Application Manifest Schema
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. raw:: latex
+
+  \fontsize{9pt}{10.5pt}\selectfont
+
 .. literalinclude:: ../schemas/geisa-application-manifest-schema.json
    :linenos:
    :language: json
