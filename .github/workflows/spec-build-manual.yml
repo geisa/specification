@@ -22,10 +22,15 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
           submodules: recursive
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
 
       - name: Show repository state
         run: |
@@ -39,7 +44,6 @@ jobs:
           sudo apt-get install -y \
             curl \
             python3-venv \
-            npm \
             latexmk \
             librsvg2-bin \
             texlive-latex-recommended \
@@ -48,49 +52,49 @@ jobs:
             texlive-fonts-extra \
             xvfb
 
-      - name: Install Mermaid CLI
+      - name: Install Mermaid CLI with sandbox wrapper
         run: |
-          sudo npm install -g @mermaid-js/mermaid-cli
+          npm install -g @mermaid-js/mermaid-cli@11.17.1 puppeteer@24.43.1
           REAL_MMDC="$(command -v mmdc)"
-          "$REAL_MMDC" --version
+          echo "REAL_MMDC=${REAL_MMDC}" >> "${GITHUB_ENV}"
 
-          export PUPPETEER_CACHE_DIR="$HOME/.cache/puppeteer"
-          npx puppeteer browsers install chrome-headless-shell@148.0.7778.97
-          find "$HOME/.cache/puppeteer" -maxdepth 4 -type f -perm -111 | sort | head -50
+          puppeteer browsers install chrome-headless-shell@148.0.7778.97
 
-          cat > "$GITHUB_WORKSPACE/puppeteer-config.json" <<'JSON'
+          mkdir -p "${GITHUB_WORKSPACE}/.github/bin"
+          cat > "${GITHUB_WORKSPACE}/.github/bin/puppeteer-config.json" <<'JSON'
           {
-            "args": ["--no-sandbox", "--disable-setuid-sandbox"]
+            "args": [
+              "--no-sandbox",
+              "--disable-setuid-sandbox"
+            ]
           }
           JSON
 
-          mkdir -p "$GITHUB_WORKSPACE/.github/bin"
-          cat > "$GITHUB_WORKSPACE/.github/bin/mmdc" <<EOF
-          #!/usr/bin/env bash
-          exec "$REAL_MMDC" -p "$GITHUB_WORKSPACE/puppeteer-config.json" "\$@"
-          EOF
-          chmod +x "$GITHUB_WORKSPACE/.github/bin/mmdc"
+          cat > "${GITHUB_WORKSPACE}/.github/bin/mmdc" <<'SH'
+          #!/usr/bin/env sh
+          exec "$REAL_MMDC" -p "$GITHUB_WORKSPACE/.github/bin/puppeteer-config.json" "$@"
+          SH
+          chmod +x "${GITHUB_WORKSPACE}/.github/bin/mmdc"
 
-          echo "$GITHUB_WORKSPACE/.github/bin" >> "$GITHUB_PATH"
-          "$GITHUB_WORKSPACE/.github/bin/mmdc" --version
+          echo "${GITHUB_WORKSPACE}/.github/bin" >> "${GITHUB_PATH}"
 
       - name: Install draw.io Desktop
         run: |
-          DRAWIO_VERSION="26.0.16"
-          curl -L -o /tmp/drawio.deb \
-            "https://github.com/jgraph/drawio-desktop/releases/download/v${DRAWIO_VERSION}/drawio-amd64-${DRAWIO_VERSION}.deb"
+          curl -fsSL -o /tmp/drawio.deb \
+            https://github.com/jgraph/drawio-desktop/releases/download/v28.0.6/drawio-amd64-28.0.6.deb
           sudo apt-get install -y /tmp/drawio.deb
 
           REAL_DRAWIO="$(command -v drawio)"
-          mkdir -p "$GITHUB_WORKSPACE/.github/bin"
-          cat > "$GITHUB_WORKSPACE/.github/bin/drawio" <<EOF
-          #!/usr/bin/env bash
-          exec "$REAL_DRAWIO" --no-sandbox "\$@"
-          EOF
-          chmod +x "$GITHUB_WORKSPACE/.github/bin/drawio"
+          echo "REAL_DRAWIO=${REAL_DRAWIO}" >> "${GITHUB_ENV}"
 
-          echo "$GITHUB_WORKSPACE/.github/bin" >> "$GITHUB_PATH"
-          xvfb-run -a "$GITHUB_WORKSPACE/.github/bin/drawio" --version || true
+          mkdir -p "${GITHUB_WORKSPACE}/.github/bin"
+          cat > "${GITHUB_WORKSPACE}/.github/bin/drawio" <<'SH'
+          #!/usr/bin/env sh
+          exec "$REAL_DRAWIO" --no-sandbox "$@"
+          SH
+          chmod +x "${GITHUB_WORKSPACE}/.github/bin/drawio"
+
+          echo "${GITHUB_WORKSPACE}/.github/bin" >> "${GITHUB_PATH}"
 
       - name: Install Python dependencies
         run: |
@@ -125,7 +129,7 @@ jobs:
 
       - name: Upload HTML artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: geisa-specification-html
           path: build/html/html/**
@@ -133,7 +137,7 @@ jobs:
 
       - name: Upload PDF artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: geisa-specification-pdf
           path: build/latexpdf/latex/*.pdf
@@ -141,7 +145,7 @@ jobs:
 
       - name: Upload LaTeX logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: geisa-specification-latex-logs
           path: |
