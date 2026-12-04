@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
 # Copyright 2025-2026, Contributors to the Grid Edge Interoperability & Security Alliance (GEISA), a Series of LF Projects, LLC.
-# This file is licensed under the Community Specification License 1.0 available at:
-# https://github.com/geisa/specification/blob/main/LICENSE.md or
-# https://github.com/CommunitySpecification/Community_Specification/blob/main/01-community-specification-license-v1.md
+# Licensed under the Apache License, Version 2.0. See .github/LICENSE.
 
 from __future__ import annotations
 
