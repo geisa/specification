@@ -181,17 +181,9 @@ implemented.
 GEISA ADM Object-Version Baseline
 =================================
 
-The following Object versions form the proposed GEISA 1.0 ADM baseline. Where
-an updated definition is available, the XML link identifies the pinned
-definition audited for this baseline. Pending definition updates are identified
-below.
-
-.. note::
-
-   The GEISA definitions for Objects ``/3600``, ``/3601``, and
-   ``/3602`` at version 2.0 remain under review. The linked XML
-   definitions identify the versions used by this draft and may
-   be revised before GEISA 1.0 is finalized.
+The following Object versions define the GEISA 1.0 ADM
+baseline. Links reference the XML definitions in the
+pinned OMA registry revision.
 
 
 .. list-table:: GEISA 1.0 ADM Object versions
