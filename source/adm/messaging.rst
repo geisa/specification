@@ -163,7 +163,7 @@ Message Priority values are:
      - Description
    * - ``0``
      - Unspecified
-     -
+     - MUST NOT be interpreted as a higher priority than Urgent.
    * - ``1``
      - Urgent
      - highest priority; send immediately when possible
@@ -214,7 +214,7 @@ Message Type values are:
      - current state, lifecycle, readiness, mode, or policy/quota state
    * - ``5``
      - ``EVENT``
-     - operationally meaningful occurrence worth recording or routing
+     - Application or operational event for reporting or recording.
    * - ``6``
      - ``ALARM``
      - actionable, high-severity, security, safety, or policy condition
@@ -341,7 +341,7 @@ permissions and platform policies.
    * - ``7``
      - Message Timestamp
      - ReadWrite
-     - Unsigned Integer
+     - Unsigned Integer (8 bytes)
      - UTC epoch timestamp, in microseconds, when the sender created the message.
 
 .. figure:: app-messaging-data.*
