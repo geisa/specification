@@ -17,7 +17,9 @@ syntax = "proto3";
 // represented in these payload structures.
 
 // Application-facing message priority is aligned with ADM object 3600.
-// Lower numeric values are higher priority.
+// For values 1 through 4, lower numeric values represent higher priority.
+// Value 0 (Unspecified) MUST NOT be interpreted as a higher priority than
+// Urgent.
 // This is for GEISA app messaging, not direct app access to LwM2M/ADM.
 // GEISA-defined priorities are preferred. Values 101-254 are available for
 // proprietary use. Values 5-100 and 255 are reserved.
