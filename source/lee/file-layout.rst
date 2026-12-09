@@ -256,7 +256,7 @@ Example geisa-app-1 with 50MiB persistent and 4MiB non-persistant volumes: ::
   mount --bind /platform/apps/geisa-app-1/config /var/lxc/geisa-app-1/config
 
   mount -t overlay -oro overlay \
-    -olowerdir=/var/lxc/geisa-app-1/base:/var/lxc/geisa-app-1/app:/var/lxc/geisa-app-1/config \
+    -olowerdir=/var/lxc/geisa-app-1/config:/var/lxc/geisa-app-1/app:/var/lxc/geisa-app-1/base \
     -oupperdir=/var/lxc/geisa-app-1/upper \
     -oworkdir=/var/lxc/geisa-app-1/work \
     /var/lxc/geisa-app-1/rootfs
