@@ -181,8 +181,9 @@ of an edge application:
      - Stop Application. Only available when Activation State = Enabled.
    * - 21
      - Read
-     - Integer
-     - Execution Status. 0 = Stopped. 1 = Running.
+     - Unsigned Integer
+     - Operational State. 0 = Initializing, 1 = Running, 2 = Shutting Down,
+       3 = Stopped, 4 = Failed, 5 = Defunct, 6-15 = Reserved.
 
 .. index:: single: Application Purge
 
